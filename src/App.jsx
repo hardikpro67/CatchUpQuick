@@ -85,18 +85,51 @@ function PosterImage({ item }) {
   );
 }
 
+
 function ProjectCard({ item, onOpen, saved, onSave }) {
-  return <article className={`project-card poster-${item.accent}`}>
-    <button className="poster-art" onClick={() => onOpen(item)} aria-label={`Open ${item.title} summary`}>
-      <span className="poster-kicker">{item.tag}</span><span className="poster-symbol">{item.type === 'Series' ? '◈' : '✦'}</span><span className="poster-universe">{item.group.toUpperCase()}</span>
-    </button>
-    <div className="card-body">
-      <div className="meta"><span>{item.type}</span><span>•</span><span>{item.year}</span><span className="read-time"><Clock3 size={13}/>{item.runtime}</span></div>
-      <h3>{item.title}{item.subtitle ? <small> {item.subtitle}</small> : null}</h3>
-      <p>{item.summary}</p>
-      <div className="card-actions"><button className="text-button" onClick={() => onOpen(item)}>Read summary <ArrowUpRight size={15}/></button><button className="icon-button" aria-label={saved ? 'Remove bookmark' : 'Bookmark'} onClick={() => onSave(item.id)}>{saved ? <BookmarkCheck size={17}/> : <Bookmark size={17}/>}</button></div>
-    </div>
-  </article>;
+  return (
+    <article className={`project-card poster-${item.accent}`}>
+      <button
+        className="poster-art"
+        onClick={() => onOpen(item)}
+        aria-label={`Open ${item.title} summary`}
+      >
+        <PosterImage item={item} />
+      </button>
+
+      <div className="card-body">
+        <div className="meta">
+          <span>{item.type}</span>
+          <span>•</span>
+          <span>{item.year}</span>
+          <span className="read-time">
+            <Clock3 size={13}/>{item.runtime}
+          </span>
+        </div>
+
+        <h3>
+          {item.title}
+          {item.subtitle ? <small> {item.subtitle}</small> : null}
+        </h3>
+
+        <p>{item.summary}</p>
+
+        <div className="card-actions">
+          <button className="text-button" onClick={() => onOpen(item)}>
+            Read summary <ArrowUpRight size={15}/>
+          </button>
+
+          <button
+            className="icon-button"
+            aria-label={saved ? 'Remove bookmark' : 'Bookmark'}
+            onClick={() => onSave(item.id)}
+          >
+            {saved ? <BookmarkCheck size={17}/> : <Bookmark size={17}/>}
+          </button>
+        </div>
+      </div>
+    </article>
+  );
 }
 
 function SummaryPage({ item, onBack }) {
