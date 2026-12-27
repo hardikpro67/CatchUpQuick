@@ -139,7 +139,9 @@ function SummaryPage({ item, onBack }) {
     <button className="back-link" onClick={onBack}><ArrowLeft size={16}/> BACK TO LIBRARY</button>
     <div className={`detail-hero poster-${item.accent}`}>
       <div><span className="eyebrow">{universe?.short || item.group} / {item.type.toUpperCase()} / {item.year}</span><h1>{item.title}{item.subtitle ? <small> {item.subtitle}</small> : null}</h1><p>{item.summary}</p><div className="detail-meta"><span><Clock3 size={14}/>{item.runtime}</span><span><Clapperboard size={14}/>{item.type}</span><span><Layers3 size={14}/>{item.group}</span></div></div>
-      <div className="detail-art"><span>{item.type === 'Series' ? '◈' : '✦'}</span></div>
+      <div className="detail-art">
+  <PosterImage item={item}/>
+</div>
     </div>
     <div className="detail-columns">
       <section className="story-column">
