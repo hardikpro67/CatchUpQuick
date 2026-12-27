@@ -13,6 +13,78 @@ function Spoiler({ children }) {
   </button>;
 }
 
+const posterPages = {
+  'loki-s1': 'Loki (TV series)',
+  'endgame': 'Avengers: Endgame',
+  'gotg3': 'Guardians of the Galaxy Vol. 3',
+  'fantastic-four-first-steps': 'The Fantastic Four: First Steps',
+  'xmen-days': 'X-Men: Days of Future Past',
+  'superman-2025': 'Superman (2025 film)',
+  'man-of-steel': 'Man of Steel (film)',
+  'winter-soldier': 'Captain America: The Winter Soldier',
+  'civil-war': 'Captain America: Civil War',
+  'infinity-war': 'Avengers: Infinity War',
+  'wandavision': 'WandaVision',
+  'no-way-home': 'Spider-Man: No Way Home',
+  'xmen-first-class': 'X-Men: First Class',
+  'x2': 'X2 (film)',
+  'wonder-woman': 'Wonder Woman (2017 film)',
+  'aquaman': 'Aquaman (film)',
+  'justice-league': 'Justice League (film)'
+};
+
+function PosterImage({ item }) {
+  const [image, setImage] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setImage(null);
+    setFailed(false);
+
+    const title = posterPages[item.id] || item.title;
+    const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=thumbnail&pithumbsize=600&titles=${encodeURIComponent(title)}&origin=*`;
+
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        if (cancelled) return;
+        const pages = data.query?.pages || {};
+        const page = Object.values(pages)[0];
+        if (page?.thumbnail?.source) {
+          setImage(page.thumbnail.source);
+        } else {
+          setFailed(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+
+    return () => { cancelled = true; };
+  }, [item.id]);
+
+  return (
+    <div className="poster-image-wrap">
+      {image && !failed ? (
+        <img
+          src={image}
+          alt={`${item.title} poster`}
+          className="poster-image"
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className={`poster-fallback poster-${item.accent}`}>
+          <span>{item.tag}</span>
+          <b>{item.title}</b>
+          <small>{item.group}</small>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ProjectCard({ item, onOpen, saved, onSave }) {
   return <article className={`project-card poster-${item.accent}`}>
     <button className="poster-art" onClick={() => onOpen(item)} aria-label={`Open ${item.title} summary`}>
